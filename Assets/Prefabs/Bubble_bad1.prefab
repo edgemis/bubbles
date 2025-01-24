@@ -100,9 +100,13 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f4162e1d4971ad947bafca5ab6704e98, type: 3}
+    - target: {fileID: 4844342414770083140, guid: 2f9da043c5217734e84b0d82f2fe8d4e, type: 3}
+      propertyPath: m_Pitch
+      value: 2.13
+      objectReference: {fileID: 0}
     - target: {fileID: 4990980840454646176, guid: 2f9da043c5217734e84b0d82f2fe8d4e, type: 3}
       propertyPath: score
-      value: -3
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 5341293990599619137, guid: 2f9da043c5217734e84b0d82f2fe8d4e, type: 3}
       propertyPath: m_Name
