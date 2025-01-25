@@ -14,6 +14,7 @@ public class GameLoop : MonoBehaviour
     private const int MAX_BUBBLES = 200;
     private const string HIGH_SCORE_PREF = "high_score";
     private const string GAME_SCENE = "Game";
+    private const string MAIN_SCENE = "Main";
 
     public static GameLoop Instance { get; private set; }
 
@@ -23,6 +24,7 @@ public class GameLoop : MonoBehaviour
     [SerializeField] private TextMeshProUGUI highScoreText;  
     [SerializeField] private TextMeshProUGUI timerText; 
     [SerializeField] private Button playButton;
+    [SerializeField] private Button returnButton;
     [SerializeField] private GameObject gameOverObject;
     [SerializeField] private float spawnDelayMax;
     [SerializeField] private float spawnDelayMin;
@@ -51,11 +53,13 @@ public class GameLoop : MonoBehaviour
         highScore = PlayerPrefs.GetFloat(HIGH_SCORE_PREF);
         highScoreText.text = "High Score: " + highScore;
         playButton.onClick.AddListener(HandlePlayClicked);
+        returnButton.onClick.AddListener(HandleReturnClicked);
     }
 
     private void OnDestroy() 
     { 
         playButton.onClick.RemoveListener(HandlePlayClicked);
+        returnButton.onClick.RemoveListener(HandleReturnClicked);
     }
 
     private void Start()
@@ -69,6 +73,11 @@ public class GameLoop : MonoBehaviour
     private void HandlePlayClicked()
     {
         SceneManager.LoadScene(GAME_SCENE);
+    }
+
+    private void HandleReturnClicked()
+    {
+        SceneManager.LoadScene(MAIN_SCENE);
     }
 
     private void UpdateHUD()

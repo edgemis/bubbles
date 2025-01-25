@@ -128,8 +128,9 @@ public class Bubble : MonoBehaviour
 
     private IEnumerator BlockMovement()
     {
+        // using delta for touch controls triggers too many events, so we do a little hacky hack
         moving = true;
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.1f);
         moving = false;
     }
 

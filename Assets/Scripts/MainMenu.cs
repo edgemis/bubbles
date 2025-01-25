@@ -15,6 +15,9 @@ public class MainMenu : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI scoreText; 
     [SerializeField] private Button playButton;
+    [SerializeField] private Button infoButton;
+    [SerializeField] private Button infoObject;
+
 
     private float highScore;
 
@@ -23,15 +26,29 @@ public class MainMenu : MonoBehaviour
         highScore = PlayerPrefs.GetFloat(HIGH_SCORE_PREF);
         scoreText.text = "High Score: " + highScore;
         playButton.onClick.AddListener(HandlePlayClicked);
+        infoButton.onClick.AddListener(HandleInfoClicked);
+        infoObject.gameObject.SetActive(false);
+        infoObject.onClick.AddListener(CloseInfo);
     }
 
     private void OnDestroy() 
     { 
         playButton.onClick.RemoveListener(HandlePlayClicked);
+        infoButton.onClick.RemoveListener(HandleInfoClicked);
     }
 
     private void HandlePlayClicked()
     {
         SceneManager.LoadScene(GAME_SCENE);
+    }
+
+    private void HandleInfoClicked()
+    {
+        infoObject.gameObject.SetActive(true);
+    }
+
+    private void CloseInfo()
+    {
+        infoObject.gameObject.SetActive(false);
     }
 }
