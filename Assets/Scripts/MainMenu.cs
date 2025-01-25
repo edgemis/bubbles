@@ -10,6 +10,9 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    private const string HIGH_SCORE_PREF = "high_score";
+    private const string GAME_SCENE = "Game";
+
     [SerializeField] private TextMeshProUGUI scoreText; 
     [SerializeField] private Button playButton;
 
@@ -17,7 +20,7 @@ public class MainMenu : MonoBehaviour
 
     private void Awake() 
     { 
-        highScore = PlayerPrefs.GetFloat("high_score");
+        highScore = PlayerPrefs.GetFloat(HIGH_SCORE_PREF);
         scoreText.text = "High Score: " + highScore;
         playButton.onClick.AddListener(HandlePlayClicked);
     }
@@ -29,6 +32,6 @@ public class MainMenu : MonoBehaviour
 
     private void HandlePlayClicked()
     {
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene(GAME_SCENE);
     }
 }

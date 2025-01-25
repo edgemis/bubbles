@@ -12,6 +12,9 @@ using System.Linq;
 public class GameLoop : MonoBehaviour
 {
     private const int MAX_BUBBLES = 200;
+    private const string HIGH_SCORE_PREF = "high_score";
+    private const string GAME_SCENE = "Game";
+
     public static GameLoop Instance { get; private set; }
 
     [SerializeField] private List<WeightedBubble> bubblePrefabs;  
@@ -45,7 +48,7 @@ public class GameLoop : MonoBehaviour
         { 
             Instance = this; 
         } 
-        highScore = PlayerPrefs.GetFloat("high_score");
+        highScore = PlayerPrefs.GetFloat(HIGH_SCORE_PREF);
         highScoreText.text = "High Score: " + highScore;
         playButton.onClick.AddListener(HandlePlayClicked);
     }
@@ -55,18 +58,17 @@ public class GameLoop : MonoBehaviour
         playButton.onClick.RemoveListener(HandlePlayClicked);
     }
 
-    private void HandlePlayClicked()
-    {
-        //Debug.Log("Click");
-        SceneManager.LoadScene("Game");
-    }
-
     private void Start()
     {
         gameActive = true;
         gameOverObject.SetActive(false);
         spawnDelay = spawnDelayMax;
         spawnDelayMultiplier = 1;
+    }
+
+    private void HandlePlayClicked()
+    {
+        SceneManager.LoadScene(GAME_SCENE);
     }
 
     private void UpdateHUD()
@@ -85,7 +87,7 @@ public class GameLoop : MonoBehaviour
     {
         if (score > highScore)
         {
-            PlayerPrefs.SetFloat("high_score", score);
+            PlayerPrefs.SetFloat(HIGH_SCORE_PREF, score);
             highScoreText.text = "New High Score!";
             highScoreText.GetComponent<Animator>().enabled = true;
         } 
@@ -100,7 +102,7 @@ public class GameLoop : MonoBehaviour
         Destroy(bubble.gameObject);
     }
 
-        public void RemoveBad()
+    public void RemoveBad()
     {
         List<Bubble> toRemove = new();
         foreach (var bub in bubbles)
@@ -113,8 +115,7 @@ public class GameLoop : MonoBehaviour
         foreach (var bub in toRemove) bub.StartBurst();
     }
 
-
-    void Update()
+    private void Update()
     {
         var dt = Time.deltaTime;
         if (gameActive) time += dt;
@@ -129,25 +130,22 @@ public class GameLoop : MonoBehaviour
             {
                 spawnDelay -= spawnStep;
                 if (spawnDelay <= spawnDelayMin) 
+                {
+                    spawnDelayMultiplier *= 0.9f;
+                    if (spawnDelayMax * spawnDelayMultiplier < spawnDelayMin) spawnDelayMultiplier = 0.25f;
+                    spawnDelay = spawnDelayMax * spawnDelayMultiplier;
+                    foreach (var bub in bubblePrefabs.Where(x => x.BubblePrefab.Score < 0))
                     {
-                        spawnDelayMultiplier *= 0.9f;
-                        if (spawnDelayMax * spawnDelayMultiplier < spawnDelayMin) spawnDelayMultiplier = 0.25f;
-                        spawnDelay = spawnDelayMax * spawnDelayMultiplier;
-                        foreach (var bub in bubblePrefabs.Where(x => x.BubblePrefab.Score < 0))
-                        {
-                            bub.IncreaseWeight((int)(popCount / 2f));
-                            popCount = 0;
-                        }
+                        bub.IncreaseWeight((int)(popCount / 2f));
+                        popCount = 0;
                     }
+                }
             }
-            //Debug.Log(spawnDelay);
-
             var bubble = CreateBubble();
             bubbles.Add(bubble);
             timer = 0;
         }
     }
-
 
     private Bubble CreateBubble()
     {
@@ -171,21 +169,4 @@ public class GameLoop : MonoBehaviour
         }
         return bubble;
     }
-
 }
-
-
-    [Serializable]
-    public class WeightedBubble
-    {
-        [SerializeField] private Bubble bubblePrefab;  
-        [SerializeField] private int weight;
-
-        public Bubble BubblePrefab{ get {return bubblePrefab; }}
-        public int Weight{ get {return weight; }}
-
-        public void IncreaseWeight(int i)
-        {
-            weight += i;
-        }
-    }
