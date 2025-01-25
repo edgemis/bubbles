@@ -172,6 +172,7 @@ MonoBehaviour:
   sprite: {fileID: 5563505698625951719}
   audioSource: {fileID: 4844342414770083140}
   player: 0
+  permanent: 0
   grass: 0
   score: 0
   leftMoveAction:
@@ -193,14 +194,6 @@ MonoBehaviour:
     - m_Name: 
       m_Id: d8cae1a6-b5b2-4102-aebc-f93d7ce70c61
       m_Path: <Keyboard>/leftArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Left Move
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 0ab64acf-5c7c-4d52-8417-56558aba8c87
-      m_Path: <Touchscreen>/delta/left
       m_Interactions: 
       m_Processors: 
       m_Groups: 
@@ -231,13 +224,39 @@ MonoBehaviour:
       m_Groups: 
       m_Action: Right Move
       m_Flags: 0
+    m_Flags: 0
+  leftTouchMoveAction:
+    m_Name: Left Touch Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 01a9baa2-096a-4f6b-9add-b32ece309550
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
     - m_Name: 
-      m_Id: 37ae5edf-234e-4210-b968-b6fabe977993
+      m_Id: 14b6a27c-5e12-4c71-bf36-5a1e3a32056b
+      m_Path: <Touchscreen>/delta/left
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Left Touch Move
+      m_Flags: 0
+    m_Flags: 0
+  rightTouchMoveAction:
+    m_Name: Right Touch Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: b2fb780c-e00e-4869-95f3-6c5cc9e87d9a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 0b64db04-c2a4-4544-bf52-d6b1c7b72a08
       m_Path: <Touchscreen>/delta/right
       m_Interactions: 
       m_Processors: 
       m_Groups: 
-      m_Action: Right Move
+      m_Action: Right Touch Move
       m_Flags: 0
     m_Flags: 0
 --- !u!95 &219662794976632876

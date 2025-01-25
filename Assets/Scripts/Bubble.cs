@@ -27,7 +27,7 @@ public class Bubble : MonoBehaviour
     private bool active;
     private float health;
     private float duration;
-
+    private bool moving;
     private Vector2 position = new();
     private Vector2 velocity = new();
     private Vector2 ogScale = new();
@@ -35,6 +35,8 @@ public class Bubble : MonoBehaviour
 
     public InputAction leftMoveAction;
     public InputAction rightMoveAction;
+    public InputAction leftTouchMoveAction;
+    public InputAction rightTouchMoveAction;
     public float Score {get{return score;}}
 
     private void Awake()
@@ -46,6 +48,8 @@ public class Bubble : MonoBehaviour
             health = MAX_HEALTH;
             leftMoveAction.performed += ctx => { OnLeftMove(ctx);};
             rightMoveAction.performed += ctx => { OnRightMove(ctx);};
+            leftTouchMoveAction.performed += ctx => { OnLeftTouchMove(ctx);};
+            rightTouchMoveAction.performed += ctx => { OnRightTouchMove(ctx);};
         }
         else
         {
@@ -96,8 +100,33 @@ public class Bubble : MonoBehaviour
     }
 
     public void OnRightMove(InputAction.CallbackContext context)
-    {
+    {      
         body.AddForce(new Vector2(FORCE, FORCE), ForceMode2D.Impulse);
+    }
+
+    public void OnLeftTouchMove(InputAction.CallbackContext context)
+    {
+        if (!moving) 
+        {
+            body.AddForce(new Vector2(-FORCE, FORCE), ForceMode2D.Impulse);
+            StartCoroutine(BlockMovement());
+        }
+    }
+
+    public void OnRightTouchMove(InputAction.CallbackContext context)
+    {      
+       if (!moving) 
+        {
+            body.AddForce(new Vector2(FORCE, FORCE), ForceMode2D.Impulse);
+            StartCoroutine(BlockMovement());
+        }
+    }
+
+    private IEnumerator BlockMovement()
+    {
+        moving = true;
+        yield return new WaitForSeconds(0.2f);
+        moving = false;
     }
 
     public void StartBurst()
