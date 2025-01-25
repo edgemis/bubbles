@@ -15,7 +15,8 @@ public class GameLoop : MonoBehaviour
 
     [SerializeField] private List<WeightedBubble> bubblePrefabs;  
     [SerializeField] private List<Transform> spawnPoints;
-    [SerializeField] private TextMeshProUGUI scoreText; 
+    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI highScoreText;  
     [SerializeField] private TextMeshProUGUI timerText; 
     [SerializeField] private Button playButton;
     [SerializeField] private GameObject gameOverObject;
@@ -28,6 +29,7 @@ public class GameLoop : MonoBehaviour
     private float spawnDelay;
     private float timer;
     private float score;
+    private float highScore;
     private bool gameActive;
     private float spawnDelayMultiplier;
 
@@ -41,6 +43,8 @@ public class GameLoop : MonoBehaviour
         { 
             Instance = this; 
         } 
+        highScore = PlayerPrefs.GetFloat("high_score");
+        highScoreText.text = "High Score: " + highScore;
         playButton.onClick.AddListener(HandlePlayClicked);
     }
 
@@ -51,7 +55,7 @@ public class GameLoop : MonoBehaviour
 
     private void HandlePlayClicked()
     {
-        Debug.Log("Click");
+        //Debug.Log("Click");
         SceneManager.LoadScene("Game");
     }
 
@@ -76,6 +80,13 @@ public class GameLoop : MonoBehaviour
 
     public void GameOver()
     {
+        if (score > highScore)
+        {
+            PlayerPrefs.SetFloat("high_score", score);
+            highScoreText.text = "New High Score!";
+            highScoreText.GetComponent<Animator>().enabled = true;
+        } 
+        else highScoreText.GetComponent<Animator>().enabled = false;
         gameOverObject.SetActive(true);
         gameActive = false;
     }
@@ -121,7 +132,7 @@ public class GameLoop : MonoBehaviour
                         spawnDelay = spawnDelayMax * spawnDelayMultiplier;
                     }
             }
-            Debug.Log(spawnDelay);
+            //Debug.Log(spawnDelay);
 
             var bubble = CreateBubble();
             bubbles.Add(bubble);

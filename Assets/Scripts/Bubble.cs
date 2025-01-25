@@ -17,6 +17,7 @@ public class Bubble : MonoBehaviour
     [SerializeField] private AudioSource audioSource;   
     //[SerializeField] private AudioClip audioClip;   
     [SerializeField] private bool player;
+        [SerializeField] private bool permanent;
         [SerializeField] private bool grass;
     [SerializeField] private float score;   
 
@@ -55,7 +56,7 @@ private bool active;
             score *= (3.5f-scaleRng);
             transform.localScale *= scaleRng;
             duration = BASE_DURATION * scaleRng;
-            StartCoroutine(Decay(duration));
+            if (!permanent) StartCoroutine(Decay(duration));
         }
 
     }
