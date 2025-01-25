@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class GameLoop : MonoBehaviour
 {
@@ -32,6 +33,7 @@ public class GameLoop : MonoBehaviour
     private float highScore;
     private bool gameActive;
     private float spawnDelayMultiplier;
+    private int popCount;
 
     private void Awake() 
     { 
@@ -75,6 +77,7 @@ public class GameLoop : MonoBehaviour
 
     public void AddScore(float points)
     {
+        popCount += 1;
         score += (int)points;
     }
 
@@ -130,6 +133,11 @@ public class GameLoop : MonoBehaviour
                         spawnDelayMultiplier *= 0.9f;
                         if (spawnDelayMax * spawnDelayMultiplier < spawnDelayMin) spawnDelayMultiplier = 0.25f;
                         spawnDelay = spawnDelayMax * spawnDelayMultiplier;
+                        foreach (var bub in bubblePrefabs.Where(x => x.BubblePrefab.Score < 0))
+                        {
+                            bub.IncreaseWeight((int)(popCount / 2f));
+                            popCount = 0;
+                        }
                     }
             }
             //Debug.Log(spawnDelay);

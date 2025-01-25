@@ -774,6 +774,10 @@ PrefabInstance:
       propertyPath: gameOverObject
       value: 
       objectReference: {fileID: 205181258}
+    - target: {fileID: 9220310020954901558, guid: 9e73ed29d5a239942a03d635d69da49e, type: 3}
+      propertyPath: bubblePrefabs.Array.data[0].weight
+      value: 30
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
