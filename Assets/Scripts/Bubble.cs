@@ -68,12 +68,16 @@ public class Bubble : MonoBehaviour
     {
         leftMoveAction.Enable();
         rightMoveAction.Enable();
+        leftTouchMoveAction.Enable();
+        rightTouchMoveAction.Enable();
     }
 
     private void OnDisable()
     {
         leftMoveAction.Disable();
         rightMoveAction.Disable();
+        leftTouchMoveAction.Disable();
+        rightTouchMoveAction.Disable();
     }
 
     public void Init(Action onCollectAction)
