@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+//using System.Numerics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,10 +17,13 @@ public class Bubble : MonoBehaviour
     [SerializeField] private AudioSource audioSource;   
     //[SerializeField] private AudioClip audioClip;   
     [SerializeField] private bool player;
+        [SerializeField] private bool grass;
     [SerializeField] private float score;   
 
     public InputAction leftMoveAction;
     public InputAction rightMoveAction;
+
+public float Score {get{return score;}}
 
 private bool active;
     private float health;
@@ -27,11 +31,16 @@ private bool active;
     private float force = 0.5f;
     private Vector2 position = new();
     private Vector2 velocity = new();
+    private Vector2 ogScale = new();
+
+    private Action onCollect;
+
     private void Awake()
     {
 
         if (player)
         {
+            ogScale = transform.localScale;
                     active = true;
             health = 10f;
             leftMoveAction.performed += ctx => { OnLeftMove(ctx);};
@@ -42,13 +51,18 @@ private bool active;
             var rngX = UnityEngine.Random.Range(-force, force);
             var rngY = UnityEngine.Random.Range(-force, force);
             body.AddForce(new Vector2(rngX, rngY), ForceMode2D.Impulse); 
-            var scaleRng = UnityEngine.Random.Range(1f,3f);
-            score *= (4f-scaleRng);
+            var scaleRng = UnityEngine.Random.Range(1f,2.5f);
+            score *= (3.5f-scaleRng);
             transform.localScale *= scaleRng;
             duration = BASE_DURATION * scaleRng;
             StartCoroutine(Decay(duration));
         }
 
+    }
+
+    public void Init(Action onCollectAction)
+    {
+        onCollect = onCollectAction;
     }
 
     private IEnumerator Decay(float duration)
@@ -75,6 +89,10 @@ private bool active;
         body.AddForce(new Vector2(force, force), ForceMode2D.Impulse);
     }
 
+    public void StartBurst()
+    {
+        animator.Play("burst",0,0);
+    }
     public void Burst()
     {
         GameLoop.Instance.RemoveBubble(this);
@@ -112,6 +130,7 @@ private bool active;
         if(collision.gameObject.CompareTag("Obstacle"))
         {
           body.AddForce(new Vector2(-velocity.normalized.x, -velocity.normalized.y), ForceMode2D.Impulse);
+          if (player) collision.gameObject.GetComponent<AudioSource>().Play();
           //if (player) 
           //{
           //  health -= 1;
@@ -122,12 +141,25 @@ private bool active;
         {
             var bubble = collision.gameObject.GetComponent<Bubble>();
             if (!bubble.active) return;
-            transform.localScale *= 1.05f;
+            bubble.onCollect();
+
+            if (bubble.grass)
+            {
+                GameLoop.Instance.RemoveBad();       
+                transform.localScale /= 2f;
+                if (transform.localScale.x < ogScale.x) transform.localScale = ogScale; 
+            }
+            else
+            {
+                transform.localScale *= bubble.Score > 0 ? 1.05f : 1.05f;
+            }
+
 
             health += bubble.score;
             AdjustColor();
-            if (health <= 0) 
+            if (health <= 0 || transform.localScale.x > 3) 
             {
+                // TODO: game over if out of bounds
                 active = false;
                 animator.Play("burst",0,0);
                 GameLoop.Instance.GameOver();
@@ -137,6 +169,7 @@ private bool active;
             bubble.active = false;
             bubble.audioSource.Play();
             bubble.animator.Play("burst",0,0);
+
         }
     }
 }

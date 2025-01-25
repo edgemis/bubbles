@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Data.Common;
 using TMPro;
-using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -28,9 +27,9 @@ public class GameLoop : MonoBehaviour
     private float time;
     private float spawnDelay;
     private float timer;
-    private float step;
-    private static float score;
-    private Boolean active;
+    private float score;
+    private bool gameActive;
+    private float spawnDelayMultiplier;
 
     private void Awake() 
     { 
@@ -58,9 +57,10 @@ public class GameLoop : MonoBehaviour
 
     private void Start()
     {
-        active = true;
+        gameActive = true;
         gameOverObject.SetActive(false);
         spawnDelay = spawnDelayMax;
+        spawnDelayMultiplier = 1;
     }
 
     private void UpdateHUD()
@@ -77,7 +77,7 @@ public class GameLoop : MonoBehaviour
     public void GameOver()
     {
         gameOverObject.SetActive(true);
-        active = false;
+        gameActive = false;
     }
 
     public void RemoveBubble(Bubble bubble)
@@ -86,27 +86,51 @@ public class GameLoop : MonoBehaviour
         Destroy(bubble.gameObject);
     }
 
+        public void RemoveBad()
+    {
+        List<Bubble> toRemove = new();
+        foreach (var bub in bubbles)
+        {
+            if (bub.Score < 0)
+            {
+                toRemove.Add(bub);
+            }
+        }
+        foreach (var bub in toRemove) bub.StartBurst();
+    }
+
+
     void Update()
     {
         var dt = Time.deltaTime;
-        if (active) time += dt;
+        if (gameActive) time += dt;
         timer += dt;
 
         UpdateHUD();
 
         if (timer > spawnDelay && bubbles.Count < MAX_BUBBLES)
         {
-            spawnDelay -= spawnStep;
-            spawnDelay = Math.Max(spawnDelay, spawnDelayMin);
-            var rng = UnityEngine.Random.Range(0, spawnPoints.Count);
-            var bubble = Instantiate(PickBubble(), spawnPoints[rng]);
+            if (!gameActive) spawnDelay = 0.2f;
+            else
+            {
+                spawnDelay -= spawnStep;
+                if (spawnDelay <= spawnDelayMin) 
+                    {
+                        spawnDelayMultiplier *= 0.9f;
+                        if (spawnDelayMax * spawnDelayMultiplier < spawnDelayMin) spawnDelayMultiplier = 0.25f;
+                        spawnDelay = spawnDelayMax * spawnDelayMultiplier;
+                    }
+            }
+            Debug.Log(spawnDelay);
+
+            var bubble = CreateBubble();
             bubbles.Add(bubble);
             timer = 0;
         }
     }
 
 
-    private Bubble PickBubble()
+    private Bubble CreateBubble()
     {
         Bubble bubble = null;
         var weightSum = 0;
@@ -120,7 +144,9 @@ public class GameLoop : MonoBehaviour
             rng -= weight.Weight;
             if (rng < 0)
             {
-                bubble = weight.BubblePrefab;
+                var rng2 = UnityEngine.Random.Range(0, spawnPoints.Count);
+                bubble = Instantiate( weight.BubblePrefab, spawnPoints[rng2]);
+                bubble.Init(() => { weight.IncreaseWeight(1);});
                 break;
             }
         }
@@ -138,4 +164,9 @@ public class GameLoop : MonoBehaviour
 
         public Bubble BubblePrefab{ get {return bubblePrefab; }}
         public int Weight{ get {return weight; }}
+
+        public void IncreaseWeight(int i)
+        {
+            weight += i;
+        }
     }

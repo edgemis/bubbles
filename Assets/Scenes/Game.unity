@@ -484,8 +484,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 43.3, y: -46.27}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 45.21, y: -46.27}
+  m_SizeDelta: {x: 6, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &627463485
 CanvasRenderer:
@@ -549,7 +549,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1006,10 +1006,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bubblePrefabs:
   - bubblePrefab: {fileID: 708471324674087662, guid: cf1f5e227f6f39744b5aec546b94594e, type: 3}
-    weight: 2
+    weight: 20
   - bubblePrefab: {fileID: 708471324674087662, guid: 50c788134fe12fb4d877d45c586eb010, type: 3}
-    weight: 1
+    weight: 10
   - bubblePrefab: {fileID: 708471324674087662, guid: 7a1ab321e3c691348a3ad7acfd76ccb4, type: 3}
+    weight: 10
+  - bubblePrefab: {fileID: 708471324674087662, guid: c96f3a099a099ac4a94d44d4099eff7f, type: 3}
     weight: 1
   spawnPoints:
   - {fileID: 1840622492}
@@ -1022,8 +1024,8 @@ MonoBehaviour:
   timerText: {fileID: 1363974423}
   playButton: {fileID: 1743196987}
   gameOverObject: {fileID: 1743196985}
-  spawnDelayMax: 3
-  spawnDelayMin: 0.4
+  spawnDelayMax: 2
+  spawnDelayMin: 0.2
   spawnStep: 0.1
 --- !u!1 &1363974420
 GameObject:
@@ -1060,7 +1062,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 56.16, y: -46.27}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 5, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1363974423
 MonoBehaviour:
@@ -1145,7 +1147,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0.77331734, y: 0, z: 0.6186552, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
