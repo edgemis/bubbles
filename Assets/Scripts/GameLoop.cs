@@ -138,7 +138,7 @@ public class GameLoop : MonoBehaviour
             else
             {
                 spawnDelay -= spawnStep;
-                if (spawnDelay <= spawnDelayMin) 
+                if (spawnDelay < spawnDelayMin) 
                 {
                     spawnDelayMultiplier *= 0.9f;
                     if (spawnDelayMax * spawnDelayMultiplier < spawnDelayMin) spawnDelayMultiplier = 0.25f;
@@ -146,12 +146,12 @@ public class GameLoop : MonoBehaviour
                     foreach (var bub in bubblePrefabs.Where(x => x.BubblePrefab.Score < 0))
                     {
                         bub.IncreaseWeight((int)(popCount / 2f));
-                        popCount = 0;
                     }
+                    popCount = 0;
                 }
             }
             var bubble = CreateBubble();
-            bubbles.Add(bubble);
+            if (bubble != null) bubbles.Add(bubble);
             timer = 0;
         }
     }
@@ -170,6 +170,7 @@ public class GameLoop : MonoBehaviour
             rng -= weight.Weight;
             if (rng < 0)
             {
+                if (weight.BubblePrefab.Grass && bubbles.Where(x => x.Grass).Count() > 0) break;
                 var rng2 = UnityEngine.Random.Range(0, spawnPoints.Count);
                 bubble = Instantiate( weight.BubblePrefab, spawnPoints[rng2]);
                 bubble.Init(() => { weight.IncreaseWeight(1);});

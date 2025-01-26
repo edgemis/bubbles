@@ -38,6 +38,7 @@ public class Bubble : MonoBehaviour
     public InputAction leftTouchMoveAction;
     public InputAction rightTouchMoveAction;
     public float Score {get{return score;}}
+    public bool Grass {get{return grass;}}
 
     private void Awake()
     {
